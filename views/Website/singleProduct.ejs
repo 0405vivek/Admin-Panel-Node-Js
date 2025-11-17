@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= product.productTitle %> - Product Details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    /* Product Detail Layout */
+    .product-detail-card {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-images .main-image-container {
+      width: 100%;
+      height: 450px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-images img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .product-info h1 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .product-price {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .price-discounted {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #e74c3c;
+    }
+
+    .price-original {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    .price-off {
+      font-weight: 600;
+      color: #27ae60;
+    }
+
+    .product-rating {
+      margin-bottom: 15px;
+      color: #f1c40f;
+      font-size: 1.1rem;
+    }
+
+    .rating-text {
+      margin-left: 8px;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    hr {
+      margin: 20px 0;
+      border: 0;
+      border-top: 1px solid #ddd;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .btn-add-to-cart {
+      background: #2c3e50;
+      color: #fff;
+    }
+
+    .btn-add-to-cart:hover {
+      background: #34495e;
+    }
+
+    .btn-wishlist {
+      background: #ecf0f1;
+      color: #2c3e50;
+    }
+
+    .btn-wishlist:hover {
+      background: #dcdde1;
+    }
+
+    .section-heading {
+      font-size: 1.3rem;
+      margin: 20px 0 10px;
+      font-weight: 600;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 6px;
+    }
+
+    .spec-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #ddd;
+      font-size: 0.95rem;
+    }
+
+    /* Related Products */
+    .similar-products {
+      margin-top: 50px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      text-decoration: none;
+      color: #333;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      transition: 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      background: #f9f9f9;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .card-price-container {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .card-price {
+      font-weight: 700;
+      color: #e74c3c;
+    }
+
+    .card-original-price {
+      text-decoration: line-through;
+      color: #888;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <%- include("webHeader") %>
+
+  <div class="container my-5">
+    <div class="product-detail-card">
+      <!-- Product Images -->
+      <div class="product-images">
+        <div class="main-image-container">
+          <img id="mainImage" src="<%= product.productImage %>" alt="<%= product.productTitle %>">
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        <span class="product-vendor">
+          <i class="fas fa-store me-1"></i> Sold By: <%= product.productVendor %>
+        </span>
+        <h1 class="product-title"><%= product.productTitle %></h1>
+
+        <div class="product-price">
+          <span class="price-discounted">₹<%= product.productPrice.toLocaleString('en-IN') %></span>
+          <span class="price-original">₹<%= (product.productPrice * 1.5).toFixed(0).toLocaleString('en-IN') %></span>
+          <span class="price-off">(50% OFF)</span>
+        </div>
+
+        <div class="product-rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="far fa-star"></i>
+          <span class="rating-text">(4.0)</span>
+        </div>
+
+        <hr>
+
+        <!-- <div class="product-actions">
+          <button class="btn btn-add-to-cart">
+            <i class="fas fa-shopping-cart me-2"></i> Add to Cart
+          </button>
+          <button class="btn btn-wishlist">
+            <i class="far fa-heart me-2"></i> Wishlist
+          </button>
+        </div> -->
+
+
+        <div class="action-buttons">
+                    <% if (session.user) { %>
+                        <form action="/webPage/cart/add-to-cart" method="POST">
+                            <input type="hidden" name="productId" value="<%= product._id %>">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                        </form>
+                    <% } else { %>
+                        <a href="/webPage/userLogin" class="btn btn-primary">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </a>
+                    <% } %>
+
+                    <button class="btn btn-secondary">
+                        <i class="far fa-heart"></i> Wishlist
+                    </button>
+                </div>
+
+        <div class="product-description">
+          <h4 class="section-heading">Product Details</h4>
+          <p><%= product.productDescription %></p>
+        </div>
+
+        <div class="product-specs">
+          <h4 class="section-heading">Product Specifications</h4>
+          <div class="spec-item">
+            <span class="spec-name">Country of Origin:</span>
+            <span class="spec-value">India</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-name">Pack of:</span>
+            <span class="spec-value">1</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-name">Wash Care:</span>
+            <span class="spec-value">Machine Wash</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="similar-products">
+      <h2 class="section-title">Related Products</h2>
+      <div class="products-grid">
+        <% relatedProducts.forEach((related) => { %>
+          <a href="/webPage/product/<%= related._id %>" class="product-card">
+            <img src="<%= related.productImage %>" alt="<%= related.productTitle %>" class="card-image">
+            <div class="card-content">
+              <h3 class="card-title"><%= related.productTitle %></h3>
+              <div class="card-price-container">
+                <span class="card-price">₹<%= related.productPrice %></span>
+                <span class="card-original-price">₹<%= (related.productPrice * 1.5).toFixed(0) %></span>
+              </div>
+            </div>
+          </a>
+        <% }); %>
+        <% if (relatedProducts.length === 0) { %>
+          <p>No related products found.</p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <%- include("webFooter") %>
+</body>
+</html>

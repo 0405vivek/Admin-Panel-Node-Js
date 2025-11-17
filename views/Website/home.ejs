@@ -1,0 +1,193 @@
+<%- include('webHeader.ejs', { session: session, cartCount: cartCount }) %>
+
+<main class="main-content">
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="hero-image" style="background-image: url('https://zitademo.wpzita.com/multivendor/wp-content/uploads/sites/11/2021/04/slider-1.jpg');">
+      <div class="hero-text">
+        <h1>Welcome to ShopEase</h1>
+        <p>Your one-stop shop for everything you need.</p>
+        <a href="#" class="shop-now-btn">Shop Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <div class="container my-4">
+    <h2>Shop by Categories</h2>
+    <div class="categories-wrapper">
+      <% if (categories && categories.length > 0) { %>
+        <% categories.forEach(category => { %>
+          <a href="/webPage/category/<%= category._id %>" class="category-item">
+            <img src="<%= category.categoryImage %>" 
+                 alt="<%= category.categoryName %>">
+            <p><%= category.categoryName %></p>
+          </a>
+        <% }) %>
+      <% } else { %>
+        <p>No categories available</p>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <div class="container my-5">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+      <% if (products && products.length > 0) { %>
+        <% products.forEach(product => { %>
+          <a href="/webPage/product/<%= product._id %>" class="product-card">
+            <img src="<%= product.productImage %>" 
+                 alt="<%= product.productTitle %>" class="product-card-img ">
+            <div class="product-info">
+              <h3 class="productTitle"><%= product.productTitle %></h3>
+              <p class="product-category"><%= product.category %></p>
+              <div class="price-container">
+                <span class="current-price">₹<%= product.productPrice %></span>
+                <span class="original-price">₹<%= product.originalPrice %></span>
+                <span class="discount-badge"><%= product.discount %>% OFF</span>
+              </div>
+            </div>
+          </a>
+        <% }) %>
+      <% } else { %>
+        <p>No products available</p>
+      <% } %>
+    </div>
+  </div>
+</main>
+
+<%- include('webFooter.ejs') %>
+
+<!-- Styles -->
+<style>
+  .main-content {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+  }
+
+  /* Hero Section */
+  .hero-section { margin-bottom: 40px; }
+  .hero-image {
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+  }
+  .hero-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0,0,0,0.4);
+    border-radius: 10px;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-text h1 { font-size: 3rem; font-weight: 700; margin-bottom: 10px; }
+  .hero-text p { font-size: 1.2rem; margin-bottom: 20px; }
+  .shop-now-btn {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: var(--transition);
+  }
+  .shop-now-btn:hover { background-color: #2980b9; }
+
+  /* Categories Row */
+  .categories-wrapper {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 15px 0;
+  }
+  .categories-wrapper::-webkit-scrollbar { display: none; }
+  .category-item {
+    min-width: 120px;
+    flex: 0 0 auto;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-dark);
+  }
+  .category-item img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 8px;
+  }
+  .category-item p { font-weight: 500; font-size: 0.9rem; }
+
+  /* Product Grid */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+  }
+  .product-card {
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+  .product-card-img {
+  width: 100%;
+  height: 200px;        /* fix height for consistent image size */
+  object-fit: contain;  /* show full product without cutting */
+  border-radius: 8px;   /* optional: rounded corners */
+  background: #f8f9fa;  /* optional: light background if transparent image */
+}
+
+  .product-info { padding: 15px; }
+  .product-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .product-category {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 10px;
+  }
+  .price-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .current-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent-color);
+  }
+  .original-price {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    text-decoration: line-through;
+  }
+  .discount-badge {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-weight: 500;
+  }
+</style>

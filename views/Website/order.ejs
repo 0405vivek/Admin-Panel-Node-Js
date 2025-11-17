@@ -1,0 +1,148 @@
+<%- include("webHeader") %>
+
+<div class="container mt-4">
+    <div class="d-flex align-items-center mb-4">
+        <a href="/" class="btn btn-sm btn-outline-secondary me-3"><i class="fas fa-arrow-left"></i></a>
+        <h1 class="mb-0 meesho-heading">Your Orders</h1>
+    </div>
+
+    <% if (orders.length > 0) { %>
+        <div class="orders-container">
+            <% orders.forEach(order => { %>
+                <div class="order-card shadow-sm">
+                    <div class="order-header d-flex justify-content-between align-items-center p-3 bg-light rounded-top">
+                        <div class="order-info">
+                            <div class="order-date fw-semibold text-dark">
+                                <i class="fas fa-calendar-alt me-2"></i>
+                                Ordered on <%= order.orderDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+                            </div>
+                            <div class="order-id text-muted small">
+                                Order ID: #<%= order._id.toString().slice(-8).toUpperCase() %>
+                            </div>
+                        </div>
+                        <div class="order-status badge bg-success text-white">
+                            <i class="fas fa-check-circle me-1"></i> Delivered
+                        </div>
+                    </div>
+                    
+                    <div class="order-items p-3">
+                        <% order.items.forEach(item => { %>
+                            <div class="order-item d-flex align-items-center border-bottom py-2">
+                                <div class="item-image-container me-3">
+                                    <img src="<%= item.product.productImage || 'https://via.placeholder.com/100x100?text=Product' %>" 
+                                         alt="<%= item.product.productTitle %>" class="item-image rounded">
+                                </div>
+                                <div class="item-details flex-grow-1">
+                                    <h5 class="item-title mb-1 text-dark"><%= item.product.productTitle %></h5>
+                                    <div class="item-meta d-flex justify-content-between mb-2">
+                                        <span class="item-quantity text-muted">Qty: <%= item.quantity %></span>
+                                        <span class="item-price fw-bold text-primary">₹<%= (item.product.productPrice * item.quantity).toLocaleString('en-IN') %></span>
+                                    </div>
+                                    <div class="item-actions d-flex gap-2">
+                                        <button class="btn btn-outline-primary btn-sm"><i class="fas fa-shopping-cart me-1"></i> Buy Again</button>
+                                        <button class="btn btn-outline-warning btn-sm"><i class="fas fa-star me-1"></i> Rate Product</button>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }) %>
+                    </div>
+                    
+                    <div class="order-footer p-3 bg-light rounded-bottom text-end">
+                        <span class="fw-semibold">Total: <span class="text-primary">₹<%= order.items.reduce((total, item) => total + (item.product.productPrice * item.quantity), 0).toLocaleString('en-IN') %></span></span>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    <% } else { %>
+        <div class="empty-orders text-center p-5 bg-white rounded shadow-sm">
+            <div class="empty-icon display-3 text-warning mb-3">
+                <i class="fas fa-shopping-bag"></i>
+            </div>
+            <h4 class="fw-semibold mb-2 text-dark">No orders yet</h4>
+            <p class="text-muted mb-3">You haven't placed any orders with us yet.</p>
+            <a href="/" class="btn btn-primary btn-lg"><i class="fas fa-shopping-cart me-2"></i>Start Shopping</a>
+        </div>
+    <% } %>
+</div>
+
+<style>
+:root {
+    --primary-color: #A1036D;
+    --secondary-color: #F05A94;
+    --accent-color: #FF9EC0;
+}
+
+.meesho-heading {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+.orders-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-card {
+    border-radius: 12px;
+    border: 1px solid #f0d6e6;
+    transition: 0.3s;
+}
+
+.order-card:hover {
+    box-shadow: 0 5px 15px rgba(236, 0, 140, 0.15);
+}
+
+.order-status {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+}
+
+.item-image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border: 1px solid #f0d6e6;
+    padding: 5px;
+}
+
+.item-title {
+    font-size: 1rem;
+}
+
+.btn-action {
+    transition: 0.3s;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+}
+
+.empty-orders {
+    background: #fff5f9;
+}
+
+@media (max-width: 768px) {
+    .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .item-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .item-actions {
+        flex-wrap: wrap;
+    }
+    .meesho-heading {
+        font-size: 1.5rem;
+    }
+}
+</style>
+
+<%- include("webFooter") %>

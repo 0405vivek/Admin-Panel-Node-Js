@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart - StyleMart</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* Cart as product cards */
+.cart-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.cart-item {
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    width: calc(33% - 20px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+    position: relative;
+}
+
+.cart-item:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.item-image {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: #f8f9fa;
+}
+
+.item-details {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.item-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2d3436;
+}
+
+.item-vendor {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+.item-price {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.price-discounted {
+    font-weight: 700;
+    color: #A1036D;
+}
+
+.price-original {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    text-decoration: line-through;
+}
+
+.discount-badge {
+    background-color: #ec407a;
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.quantity-controls {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.quantity-btn {
+    background: #f5f5f5;
+    border: none;
+    padding: 5px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.quantity-btn:hover {
+    background: #A1036D;
+    color: #fff;
+}
+
+.quantity-input {
+    width: 40px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.remove-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: #e74c3c;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    color: #c0392b;
+}
+
+.cart-summary {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    margin-top: 20px;
+    width: 100%;
+}
+@media(max-width:992px){ .cart-item { width:calc(50% - 20px); } }
+@media(max-width:600px){ .cart-item { width:100%; } }
+</style>
+</head>
+<body>
+<%- include("webHeader", { session: session, cartCount: cartCount }) %>
+
+<div class="container my-5">
+    <h1 class="page-title">Shopping Cart</h1>
+
+    <% if (cartItems.length > 0) { %>
+    <div class="cart-layout">
+        <% cartItems.forEach(item => { %>
+        <div class="cart-item">
+            <img src="<%= item.product.productImage || 'https://via.placeholder.com/200' %>" 
+                 alt="<%= item.product.productTitle %>" class="item-image">
+            <div class="item-details">
+                <h3 class="item-title"><%= item.product.productTitle %></h3>
+                <p class="item-vendor">Sold By: <%= item.product.productVendor || 'Unknown Vendor' %></p>
+                <div class="item-price">
+                    <span class="price-discounted">₹<%= item.product.productPrice %></span>
+                    <span class="price-original">₹<%= item.product.originalPrice || (item.product.productPrice * 1.5).toFixed(0) %></span>
+                    <% if(item.product.discount){ %>
+                    <span class="discount-badge"><%= item.product.discount %>% OFF</span>
+                    <% } %>
+                </div>
+                <form action="/webPage/cart/update/<%= item.product._id %>" method="POST" class="quantity-controls">
+                    <button type="submit" name="action" value="decrease" class="quantity-btn">-</button>
+                    <input type="text" class="quantity-input" value="<%= item.quantity %>" readonly>
+                    <button type="submit" name="action" value="increase" class="quantity-btn">+</button>
+                </form>
+            </div>
+            <form action="/webPage/cart/remove/<%= item.product._id %>" method="POST">
+                <button type="submit" class="remove-btn"><i class="fas fa-trash-alt"></i></button>
+            </form>
+        </div>
+        <% }) %>
+    </div>
+
+    <div class="cart-summary">
+        <h4>Price Details</h4>
+        <div class="summary-row"><span>Cart Total:</span> <span>₹<%= cartTotal.toLocaleString('en-IN') %></span></div>
+        <div class="summary-row"><span>Shipping:</span> <span>Free</span></div>
+        <div class="summary-row total-row"><span>Total Payable:</span> <span>₹<%= cartTotal.toLocaleString('en-IN') %></span></div>
+        <a href="/webPage/checkout" class="btn btn-checkout"><i class="fas fa-money-check-alt me-2"></i> Proceed to Checkout</a>
+    </div>
+    <% } else { %>
+    <div class="empty-cart text-center">
+        <i class="fas fa-shopping-cart fa-3x"></i>
+        <h3>Your cart is empty</h3>
+        <p>Start shopping to add items to your cart.</p>
+        <a href="/webPage/home" class="btn btn-shop-now"><i class="fas fa-shopping-bag me-2"></i> Start Shopping</a>
+    </div>
+    <% } %>
+</div>
+
+<%- include("webFooter") %>
+</body>
+</html>

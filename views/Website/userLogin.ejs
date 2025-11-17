@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .login-wrapper {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 420px;
+      padding: 30px;
+    }
+
+    .brand-logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .brand-logo a {
+      text-decoration: none;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .brand-logo a span {
+      color: #e47911; /* Amazon orange highlight */
+    }
+
+    h3 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-label {
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #444;
+    }
+
+    .form-control {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 0.95rem;
+    }
+
+    .form-control:focus {
+      border-color: #e47911;
+      box-shadow: 0 0 0 3px rgba(228, 121, 17, 0.2);
+    }
+
+    .btn-login {
+      background: #e47911;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: 0.3s;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn-login:hover {
+      background: #d0680f;
+    }
+
+    .additional-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 15px 0;
+      font-size: 0.9rem;
+    }
+
+    .forgot-password {
+      color: #e47911;
+      text-decoration: none;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 20px 0;
+      color: #888;
+      font-size: 0.85rem;
+    }
+
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px solid #ddd;
+    }
+    .divider:not(:empty)::before {
+      margin-right: .75em;
+    }
+    .divider:not(:empty)::after {
+      margin-left: .75em;
+    }
+
+    .social-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid #ddd;
+      background: #fff;
+      color: #444;
+      transition: 0.3s;
+    }
+
+    .social-btn:hover {
+      background: #f4f4f4;
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .register-link a {
+      color: #e47911;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrapper">
+    <div class="brand-logo">
+      <a href="/webPage/home"><span>Shop</span>Ease</a>
+    </div>
+
+    <h3><i class="fas fa-sign-in-alt me-2"></i> User Login</h3>
+
+    <form action="/webPage/userLogin" method="POST">
+      <div class="mb-3">
+        <label class="form-label"><i class="fas fa-envelope me-1"></i> Email</label>
+        <input type="email" name="userEmail" class="form-control" placeholder="Enter your email" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><i class="fas fa-lock me-1"></i> Password</label>
+        <input type="password" name="userPassword" id="password" class="form-control" placeholder="Enter your password" required>
+      </div>
+
+      <div class="additional-options">
+        <div class="form-check">
+          <input type="checkbox" class="form-check-input" id="rememberMe">
+          <label class="form-check-label" for="rememberMe">Remember me</label>
+        </div>
+        <a href="#" class="forgot-password">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-login">Login</button>
+    </form>
+
+    <div class="divider">Or login with</div>
+    <div class="social-buttons">
+      <a href="#" class="social-btn"><i class="fab fa-google"></i></a>
+      <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+    </div>
+
+    <div class="register-link">
+      Don't have an account? <a href="/webPage/registerPage">Register here</a>
+    </div>
+    <div class="register-link">
+      <a href="/webPage/home">← Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>
